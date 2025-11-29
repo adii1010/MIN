@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Namma Kudla — Travel </title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nk-header">
+    <div class="nk-container header-row">
+      <a class="nk-logo" href="#/">Namma <span>Kudla</span></a>
+
+      <nav class="nk-nav" aria-label="Main navigation">
+        <a href="#/">Home</a>
+        <a href="#/blog">Blog</a>
+        <a href="#/destinations">Destinations</a>
+        <a href="#/guides">Guides</a>
+        <a href="#/about">About</a>
+        <a href="#/contact" class="outline">Contact</a>
+      </nav>
+
+      
+    </div>
+
+    <!-- mobile nav -->
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#/">Home</a>
+      <a href="#/blog">Blog</a>
+      <a href="#/destinations">Destinations</a>
+      <a href="#/guides">Guides</a>
+      <a href="#/about">About</a>
+      <a href="#/contact" class="outline">Contact</a>
+    </div>
+  </header>
+
+  <main id="nk-app"></main>
+
+  <footer class="nk-footer">
+    <div class="nk-container footer-inner">
+      <div>© <strong>Namma Kudla</strong> — Coastal stories & local guides</div>
+      
+    </div>
+  </footer>
+
+  <!-- Templates -->
+  <template id="home-tpl">
+    <section class="hero">
+      <div class="nk-container hero-inner">
+        <div class="hero-left">
+          <h1>Explore <span>Namma Kudla</span> </h1>
+          <p class="lead">Local stories, curated guides, and vivid travel notes from residents and travelers alike.</p>
+          <div class="cta-row">
+            <a href="#/blog" class="btn primary">Read Stories</a>
+            <a href="#/destinations" class="btn ghost">Explore Destinations</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card">
+            <img id="hero-image" alt="Kudla hero" src="3.jpg" />
+            <div class="hero-meta">Featured — Kudla Beach at dusk</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+    <img id="he-image" alt="Kudla hero" src="image.png" />
+    <img id="he-image" alt="Kudla hero" src="download (1).jpg" />
+    <img id="he-image" alt="Kudla hero" src="download.jpg" />
+    <img id="he-image" alt="Kudla hero" src="download (3).jpg" />
+
+
+
+    </section>
+
+
+
+  </template>
+
+  <template id="blog-tpl">
+    <section class="nk-container">
+      <div class="toolbar">
+        <h2>Blog</h2>
+        <div class="filters">
+          <input id="search" placeholder="Search posts..." />
+          <select id="filter-cat"><option value="">All categories</option></select>
+        </div>
+      </div>
+      <div id="blog-grid" class="grid-3"></div>
+    </section>
+  </template>
+
+  <template id="post-tpl">
+    <section class="nk-container post-page">
+      <a href="#/blog" class="back">← Back to Blog</a>
+      <div class="grid-2 main-post">
+        <article>
+          <h1 id="post-title"></h1>
+          <div class="meta">By <span id="post-author"></span> • <time id="post-date"></time></div>
+          <img id="post-img" alt="post image" />
+          <div id="post-content" class="content"></div>
+          <section id="post-comments" class="comments">
+            <h3>Comments</h3>
+            <form id="comment-form" class="comment-form">
+              <input id="comment-name" placeholder="Your name" required />
+              <textarea id="comment-text" rows="3" placeholder="Write a comment..." required></textarea>
+              <button class="btn primary">Post</button>
+            </form>
+            <div id="comments-list" class="comments-list"></div>
+          </section>
+        </article>
+
+        <aside>
+          <div class="card">
+            <h4>About the Author</h4>
+            <p id="author-bio">Local contributor & traveler.</p>
+          </div>
+          <div class="card">
+            <h4>Tags</h4>
+            <div id="post-tags" class="chips"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="dest-tpl">
+    <section class="nk-container">
+      <h2>Destinations</h2>
+      <div id="dest-grid" class="grid-3"></div>
+    </section>
+  </template>
+
+  <template id="dest-detail-tpl">
+    <section class="nk-container">
+      <a href="#/destinations" class="back">← Back to Destinations</a>
+      <div class="grid-2">
+        <div>
+          <h1 id="dest-title"></h1>
+          <img id="dest-img" alt="destination image" />
+          <div id="dest-content" class="content"></div>
+        </div>
+        <aside>
+          <div class="card">
+            <h4>Quick Tips</h4>
+            <ul id="dest-tips"></ul>
+          </div>
+          <div class="card">
+            <h4>Related</h4>
+            <div id="dest-related"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="guides-tpl">
+    <section class="nk-container">
+      <h2>Local Guides</h2>
+      <div id="guide-grid" class="grid-3"></div>
+    </section>
+  </template>
+
+  <template id="guide-detail-tpl">
+    <section class="nk-container">
+      <a href="#/guides" class="back">← Back to Guides</a>
+      <div class="grid-2">
+        <div>
+          <img id="guide-photo" alt="guide photo" />
+          <h1 id="guide-name"></h1>
+          <p id="guide-bio"></p>
+          <a id="guide-contact" class="btn primary" href="#">Contact Guide</a>
+        </div>
+        <aside>
+          <div class="card">
+            <h4>Reviews</h4>
+            <div id="guide-reviews"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="about-tpl">
+    <section class="nk-container">
+      <h2>About Namma Kudla</h2>
+      <p>Mangalore (Mangaluru) is a coastal city in Karnataka, India, known for its culture, commerce, and scenic beauty, nestled between the Arabian Sea and the Western Ghats. It's a major commercial, industrial, and educational hub with a rich history and a vibrant, modern dynamic. The city is famous for its beaches like Panambur and Tannirbhavi, historical temples, unique folk dances, and diverse culinary scene</p>
+      <p>Culture and attractions Temples:
+         Notable temples include the Kadri Manjunatha Temple, Kudroli Temple, and the Mangaladevi Temple, which is believed to have given the city its name.</p>
+         <p> 
+         Beaches: 
+         Popular beaches include Panambur Beach, Tannirbhavi Beach, and Someshwara Beach.</p>
+         <p>Cultural heritage: 
+         The city is a melting pot of Tulu, Konkani, Kannada, and other cultures. 
+         Unique traditions: It is famous for unique local traditions like the Pilivesha (tiger dance), Karadi Vesha (bear dance), Bhuta Kola (spirit worship), and the Kambala (buffalo race) held in waterlogged paddy fields. </p>
+    </section>
+  </template>
+
+  <template id="contact-tpl">
+    <section class="nk-container">
+      <h2>Contact</h2>
+      <form id="contact" class="card contact-card">
+        <input placeholder="Your name" required />
+        <input placeholder="Your email" type="email" required />
+        <textarea placeholder="Message" rows="4" required></textarea>
+        <button class="btn primary">Send</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="notfound-tpl">
+    <section class="nk-container">
+      <h2>Not Found</h2>
+      <p>The page you're looking for isn't here.</p>
+    </section>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
